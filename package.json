@@ -1,0 +1,70 @@
+{
+  "name": "living-heart-constellation",
+  "private": false,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Open-source interactive 3D WebGL gift universe built with Three.js, custom GLSL morphing, Polaroid Christmas tree, sculptural Lunar Tết diorama, choreographed timeline, and a zero-code browser Studio.",
+  "author": "ZanderDev",
+  "license": "MIT",
+  "homepage": "https://github.com/quocvietpham185/living-heart-constellation",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quocvietpham185/living-heart-constellation.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "setup": "node scripts/setup.mjs",
+    "validate-content": "node scripts/validate-content.mjs"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "glsl",
+    "particles",
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "gsap",
+    "3d-website",
+    "interactive-gift",
+    "christmas-tree",
+    "lunar-new-year",
+    "valentine",
+    "creative-coding"
+  ],
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4",
+    "lucide-react": "^1.87.0",
+    "lz-string": "^1.5.0",
+    "postprocessing": "^6.39.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

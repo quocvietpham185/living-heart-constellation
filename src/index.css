@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #06040d;
+  }
+
+  html[data-theme='light'],
+  html[data-theme='light'] body,
+  html[data-theme='light'] #root {
+    color-scheme: light;
+    background-color: #fff5f8;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Custom subtle scrollbars for Timeline, Letters, Gallery overlays */
+.scroll-elegant {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 113, 133, 0.35) transparent;
+}
+
+.scroll-elegant::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-elegant::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-elegant::-webkit-scrollbar-thumb {
+  background: rgba(251, 113, 133, 0.35);
+  border-radius: 999px;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-heart-ring {
+  animation: pulseRing 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 0.72s ease-in-out infinite;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 12s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5.2s ease-in-out infinite;
+}

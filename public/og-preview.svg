@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <defs>
+    <radialGradient id="sky" cx="38%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#2c0b2f"/>
+      <stop offset="55%" stop-color="#0c0618"/>
+      <stop offset="100%" stop-color="#040208"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3366" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff3366" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#sky)"/>
+  <circle cx="340" cy="320" r="240" fill="url(#glow)"/>
+  <g fill="#ff73a5" opacity="0.9">
+    <path d="M340 465s-136-85-136-176c0-55 42-93 90-93 27 0 46 15 46 35 0-20 19-35 46-35 48 0 90 38 90 93 0 91-136 176-136 176z" fill="none" stroke="#ff5e96" stroke-width="4" stroke-dasharray="3 11"/>
+    <circle cx="260" cy="220" r="4" fill="#ffe0ec"/>
+    <circle cx="415" cy="215" r="4" fill="#fde047"/>
+    <circle cx="455" cy="310" r="3" fill="#ffe0ec"/>
+    <circle cx="220" cy="300" r="3.5" fill="#fde047"/>
+    <circle cx="340" cy="450" r="4.5" fill="#fff"/>
+  </g>
+  <text x="600" y="235" fill="#fda4af" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="4">OPEN-SOURCE 3D WEBGL GIFT UNIVERSE</text>
+  <text x="600" y="305" fill="#fff1f2" font-family="Georgia, serif" font-size="62" font-weight="700">Living Heart</text>
+  <text x="600" y="370" fill="#fde68a" font-family="Georgia, serif" font-size="56" font-weight="600">Constellation</text>
+  <text x="600" y="432" fill="#fce7f3" opacity="0.82" font-family="sans-serif" font-size="22">Particle Heart · Xmas Polaroid Tree · Lunar Tết Bonsai · No-Code Studio</text>
+  <rect x="600" y="472" width="215" height="44" rx="22" fill="#f43f5e"/>
+  <text x="707" y="500" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="700">Three.js + GLSL + React</text>
+</svg>

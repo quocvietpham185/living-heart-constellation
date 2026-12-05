@@ -1,0 +1,82 @@
+[
+  {
+    "id": "egg-star-whisper",
+    "title": "Whispering Crystal Star",
+    "page": "home",
+    "theme": "any",
+    "triggerKind": "hotspot3d",
+    "message": "You tapped the brightest crystal orbiting the heart!",
+    "bonusQuote": "“Out of twenty thousand drifting sparks here, meeting you remains my favorite orbit.”",
+    "anchorPosition": [1.85, 1.35, 1.05]
+  },
+  {
+    "id": "egg-memory-spark",
+    "title": "Midnight Firefly",
+    "page": "home",
+    "theme": "any",
+    "triggerKind": "hotspot3d",
+    "message": "A hidden firefly fluttered out with a reminder for you!",
+    "bonusQuote": "“Drink enough water, rest your eyes early, and remember someone is always rooting for you.”",
+    "anchorPosition": [-1.95, -0.75, 1.15]
+  },
+  {
+    "id": "egg-golden-promise",
+    "title": "Backstage Moonbeam",
+    "page": "home",
+    "theme": "any",
+    "triggerKind": "hotspot3d",
+    "message": "You orbited all the way behind the heart to find this hidden gem!",
+    "bonusQuote": "“Seeing every angle makes you love the whole picture even more.”",
+    "anchorPosition": [0.35, 1.8, -1.65]
+  },
+  {
+    "id": "egg-heartbeat-5x",
+    "title": "Racing Pulse",
+    "page": "home",
+    "theme": "any",
+    "triggerKind": "tapHeart5x",
+    "message": "Five rapid taps sent the 3D heart racing!",
+    "bonusQuote": "“That exact tempo is what happens every time you catch me off guard with a smile.”",
+    "anchorPosition": null
+  },
+  {
+    "id": "egg-magnetic-hold",
+    "title": "Magnetic Stardust",
+    "page": "home",
+    "theme": "any",
+    "triggerKind": "longPress",
+    "message": "Holding down pulled thousands of stars straight toward your fingertips!",
+    "bonusQuote": "“No matter how wide the sky gets, every spark still gravitates toward you.”",
+    "anchorPosition": null
+  },
+  {
+    "id": "egg-christmas-polaroid",
+    "title": "Winter Tree Keepsake",
+    "page": "home",
+    "theme": "christmas",
+    "triggerKind": "polaroidTree",
+    "message": "You opened your first Polaroid memory right off the 3D Christmas Tree!",
+    "bonusQuote": "“Every snapshot hanging on these branches is the best gift I could ever wrap.”",
+    "anchorPosition": null
+  },
+  {
+    "id": "egg-tet-lixi",
+    "title": "Spring Lucky Envelope",
+    "page": "home",
+    "theme": "tet",
+    "triggerKind": "tetEnvelope",
+    "message": "You picked a crimson Lì Xì envelope straight from the Golden Mai tree!",
+    "bonusQuote": "“Wishing you a gentle, joyful Lunar New Year filled with good fortune and peace.”",
+    "anchorPosition": null
+  },
+  {
+    "id": "egg-secret-letter",
+    "title": "Cipher Breaker",
+    "page": "letters",
+    "theme": "any",
+    "triggerKind": "secretKeyword",
+    "message": "You unlocked the keyword-sealed love letter!",
+    "bonusQuote": "“Thank you for remembering even the tiniest details between us.”",
+    "anchorPosition": null
+  }
+]

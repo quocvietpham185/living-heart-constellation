@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/prototype-a.html",
+      "destination": "/prototype-a.html"
+    },
+    {
+      "source": "/((?!assets/|media/|content/|favicon\\.svg|og-preview\\.svg|prototype-a\\.html).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

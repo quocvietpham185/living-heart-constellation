@@ -1,0 +1,169 @@
+{
+  "profile": {
+    "coupleTitle": "Our Little Universe",
+    "partnerNickname": "My Favorite Person",
+    "anniversaryStartDate": "2024-02-14",
+    "timeZone": "auto",
+    "defaultLanguage": "en",
+    "defaultTheme": "auto",
+    "entryGreeting": "A tiny heartbeat is waiting for you to open",
+    "entrySubtext": "Tap the glowing heart to unlock the soundtrack and step inside our constellation of memories.",
+    "entryWhisper": "Hello you — every glowing particle here holds a moment I never want to forget.",
+    "passcode": null,
+    "passcodeHint": "Optional DDMM anniversary code (leave null for instant open)",
+    "showPoweredBy": true,
+    "showStudioLink": true,
+    "showLabLinks": false,
+    "tetCoupletLeft": ["GOLDEN", "BLOSSOMS", "BLOOM", "IN", "SPRING"],
+    "tetCoupletRight": ["WARM", "HEARTS", "STAY", "TOGETHER", "ALWAYS"],
+    "tetEnvelopeBanner": "✿  LUCKY SPRING  ✿",
+    "schedule": {
+      "christmas": { "startMonth": 12, "startDay": 15, "endMonth": 12, "endDay": 27 },
+      "tet": { "startMonth": 1, "startDay": 20, "endMonth": 2, "endDay": 8 },
+      "birthday": { "startMonth": 8, "startDay": 15, "endMonth": 8, "endDay": 21 },
+      "anniversary": { "startMonth": 2, "startDay": 12, "endMonth": 2, "endDay": 16 }
+    }
+  },
+  "themes": {
+    "default": {
+      "id": "default",
+      "name": "Living Heart",
+      "shortLabel": "Heart",
+      "badge": "Living Heart",
+      "tagline": "Every drifting spark is a small moment saved just for you.",
+      "whispers": [
+        "“Listen closely — this heart beats in rhythm with the soundtrack.”",
+        "“Try tapping the heart 5 times quickly, or press and hold anywhere to gather stardust.”",
+        "“Whenever today feels heavy, pause here for a quiet minute.”"
+      ],
+      "ambientKind": "heartbeat",
+      "ambientLabel": "Soft Heartbeat Pulse",
+      "playlist": [
+        { "id": "def-1", "title": "Stardust Nocturne", "artist": "Memory Music Box · Synth", "url": null },
+        { "id": "def-2", "title": "Warm Lamp Waltz", "artist": "Midnight Keys · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#ff2965",
+        "shell": "#ff73a5",
+        "accent": "#ffe0ec",
+        "bgTop": "#1b0821",
+        "bgBottom": "#05030b",
+        "uiAccent": "#fb7185"
+      },
+      "heartbeatStrength": 1.0,
+      "audioTrackUrl": null
+    },
+    "christmas": {
+      "id": "christmas",
+      "name": "Winter Polaroid Tree",
+      "shortLabel": "Christmas",
+      "badge": "Christmas Tree",
+      "tagline": "Tap any Polaroid frame hanging on the pine tree to relive a winter memory.",
+      "whispers": [
+        "“Merry Christmas — every frame hung on this tree is a favorite chapter of ours.”",
+        "“Turn on the winter wind ambient layer in the music player for full cozy vibes.”",
+        "“Orbit all the way around the tree — there are ten keepsake frames waiting.”"
+      ],
+      "ambientKind": "winterWind",
+      "ambientLabel": "Soft Winter Snow Breeze",
+      "playlist": [
+        { "id": "xmas-1", "title": "Winter Bells & Pine", "artist": "Holiday Music Box · Synth", "url": null },
+        { "id": "xmas-2", "title": "Snowflakes on Glass", "artist": "Cozy Fireside · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#059669",
+        "shell": "#34d399",
+        "accent": "#fde047",
+        "bgTop": "#071d1d",
+        "bgBottom": "#03090e",
+        "uiAccent": "#34d399"
+      },
+      "heartbeatStrength": 0.16,
+      "audioTrackUrl": null
+    },
+    "tet": {
+      "id": "tet",
+      "name": "Lunar Spring Bonsai",
+      "shortLabel": "Lunar Tết",
+      "badge": "Spring Blossom",
+      "tagline": "Sculpted Golden Mai Bonsai, Bánh Chưng & Couplets — tap hanging Red Envelopes for spring luck.",
+      "whispers": [
+        "“Happy Lunar New Year — wishing us endless gentle springs side by side.”",
+        "“Tap any crimson Lì Xì envelope hanging on the Mai branches for a surprise blessing.”",
+        "“Try Light mode to see the Golden Mai blossoms glowing in Mùng 1 morning sunlight.”"
+      ],
+      "ambientKind": "springBreeze",
+      "ambientLabel": "Spring Wind Chimes",
+      "playlist": [
+        { "id": "tet-1", "title": "Spring Over Golden Blossoms", "artist": "Pentatonic Zither · Synth", "url": null },
+        { "id": "tet-2", "title": "Lantern Eve", "artist": "Lunar Strings · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#b91c1c",
+        "shell": "#eab308",
+        "accent": "#fef08a",
+        "bgTop": "#35090e",
+        "bgBottom": "#110305",
+        "uiAccent": "#f59e0b"
+      },
+      "heartbeatStrength": 0.0,
+      "audioTrackUrl": null
+    },
+    "birthday": {
+      "id": "birthday",
+      "name": "Birthday Wishes",
+      "shortLabel": "Birthday",
+      "badge": "Birthday Wishes",
+      "tagline": "A tiny sky of glowing fireworks celebrating the day you arrived in this world.",
+      "whispers": [
+        "“Happy Birthday to my favorite human — may this new year bring pure joy.”",
+        "“Make a big wish beneath these golden candle sparks.”",
+        "“Thankful every year for the day our paths finally crossed.”"
+      ],
+      "ambientKind": "celebration",
+      "ambientLabel": "Soft Sparkler Shimmer",
+      "playlist": [
+        { "id": "bday-1", "title": "Candlelight Wish", "artist": "Birthday Chimes · Synth", "url": null },
+        { "id": "bday-2", "title": "Midnight Sparklers", "artist": "Warm Keys · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#fb7185",
+        "shell": "#f9a8d4",
+        "accent": "#fde68a",
+        "bgTop": "#240c21",
+        "bgBottom": "#08040f",
+        "uiAccent": "#fbbf24"
+      },
+      "heartbeatStrength": 0.28,
+      "audioTrackUrl": null
+    },
+    "anniversary": {
+      "id": "anniversary",
+      "name": "Anniversary Orbit",
+      "shortLabel": "Anniversary",
+      "badge": "Anniversary Orbit",
+      "tagline": "Two hearts sharing one quiet orbit — thank you for every mile together.",
+      "whispers": [
+        "“Two orbits intertwined, growing brighter with every passing season.”",
+        "“Visit the Memories timeline to replay our chapters one by one.”",
+        "“Here is to another year of slow walks and effortless laughter.”"
+      ],
+      "ambientKind": "rain",
+      "ambientLabel": "Gentle Evening Rain",
+      "playlist": [
+        { "id": "anni-1", "title": "Infinity Orbit", "artist": "Anniversary Nocturne · Synth", "url": null },
+        { "id": "anni-2", "title": "After the Rain", "artist": "Soft Strings · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#e11d48",
+        "shell": "#c084fc",
+        "accent": "#fef08a",
+        "bgTop": "#1a0b2e",
+        "bgBottom": "#05030c",
+        "uiAccent": "#c084fc"
+      },
+      "heartbeatStrength": 0.72,
+      "audioTrackUrl": null
+    }
+  }
+}

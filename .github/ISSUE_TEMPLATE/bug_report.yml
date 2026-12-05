@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a rendering, mobile FPS, audio, or Studio issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the visual, audio, or UI issue clearly.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Device / Browser
+      options:
+        - Desktop Chrome / Edge
+        - Desktop Firefox / Safari
+        - iOS Safari
+        - Android Chrome
+        - In-App Browser (TikTok / Messenger / Zalo)
+    validations:
+      required: true
+  - type: dropdown
+    id: theme_mode
+    attributes:
+      label: Active 3D Mode & Color Theme
+      options:
+        - Heart (Dark)
+        - Heart (Light)
+        - Christmas Polaroid Tree
+        - Lunar Tết Mai Bonsai
+        - Birthday / Anniversary
+        - Studio (/studio)
+  - type: textarea
+    id: console
+    attributes:
+      label: Console Errors / Telemetry (FPS, Tier, DPR)
+      description: Optional screenshot or DevTools console output.

@@ -1,0 +1,30 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+
+# Environment & Logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Keep user personal photos, videos & music out of upstream commits
+public/media/photos/*
+public/media/videos/*
+public/media/audio/*
+!public/media/photos/.gitkeep
+!public/media/videos/.gitkeep
+!public/media/audio/.gitkeep
+!public/media/README.md
+public/content/bundle.json

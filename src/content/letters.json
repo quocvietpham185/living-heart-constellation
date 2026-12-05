@@ -1,0 +1,89 @@
+[
+  {
+    "id": "letter-always",
+    "title": "To the One Who Lights Up My Ordinary Days",
+    "subtitle": "Open anytime you need a quiet reminder",
+    "dateLabel": "Any Ordinary Day",
+    "sealColor": "#f43f5e",
+    "body": [
+      "I didn't build this little constellation to show off animations or shaders — I made it so you would always have a private corner holding how it feels to think of you.",
+      "Even on the busiest days when hours blur past, a single text from you softens everything instantly.",
+      "The 3D heart on the home screen beats like a real pulse — and every Christmas, Lunar New Year, Birthday, or Anniversary, it transforms with fresh surprises waiting for you."
+    ],
+    "signature": "Always yours, Builder of This Little Universe",
+    "voiceNoteUrl": null,
+    "unlockCondition": {
+      "kind": "open"
+    }
+  },
+  {
+    "id": "letter-christmas",
+    "title": "A Winter Wish Beneath the Pine Tree",
+    "subtitle": "Sealed for snowy evenings & warm cocoa",
+    "dateLabel": "December 24",
+    "sealColor": "#10b981",
+    "body": [
+      "If I got only one holiday wish this year, I would ask that you always sleep peacefully, laugh loudly, and never carry a heavy day alone.",
+      "Switch the 3D Core to Christmas mode whenever you miss these chapters — every hanging Polaroid opens a memory we made together."
+    ],
+    "signature": "Warmly, Forever on Your Team",
+    "voiceNoteUrl": null,
+    "unlockCondition": {
+      "kind": "open"
+    }
+  },
+  {
+    "id": "letter-secret-keyword",
+    "title": "The Keyword-Sealed Secret Note",
+    "subtitle": "Unlocks only with our shared secret phrase",
+    "dateLabel": "Secret Box #01",
+    "sealColor": "#a855f7",
+    "body": [
+      "You cracked the secret phrase! Nothing slips past you.",
+      "Here is the quiet promise tucked deepest inside: no matter how many seasons spin past, I will keep choosing patience, listening closely, and walking side by side with you."
+    ],
+    "signature": "Just Between the Two of Us",
+    "voiceNoteUrl": null,
+    "unlockCondition": {
+      "kind": "keyword",
+      "keyword": "forever",
+      "hint": "Demo hint: try the keyword \"forever\" (customize your own phrase or SHA-256 hash inside Studio)."
+    }
+  },
+  {
+    "id": "letter-time-capsule",
+    "title": "Anniversary Time Capsule",
+    "subtitle": "Automatically unseals on our milestone date",
+    "dateLabel": "Opens 2027-02-14",
+    "sealColor": "#f59e0b",
+    "body": [
+      "Happy Anniversary! Reading this means we walked through another unforgettable year together.",
+      "Thank you for every small moment that made the calendar brighter — pack your bags for our next adventure soon!"
+    ],
+    "signature": "See You in the Next Chapter",
+    "voiceNoteUrl": null,
+    "unlockCondition": {
+      "kind": "date",
+      "unlockDate": "2027-02-14",
+      "hint": "Unseals automatically on 2027-02-14 (editable in Studio or letters.json)."
+    }
+  },
+  {
+    "id": "letter-master-reward",
+    "title": "Treasure for the Starlight Explorer",
+    "subtitle": "Unlocks after discovering 4 hidden secrets",
+    "dateLabel": "Collector Reward",
+    "sealColor": "#ec4899",
+    "body": [
+      "You actually explored every hidden crystal star and hanging keepsake tucked around this world — that means everything.",
+      "Real-world reward unlocked: screenshot this note and redeem one surprise dinner or dessert date of your choice anytime!"
+    ],
+    "signature": "Redeemable Anytime Voucher",
+    "voiceNoteUrl": null,
+    "unlockCondition": {
+      "kind": "easterEggs",
+      "requiredCount": 4,
+      "hint": "Discover at least 4 hidden Easter Eggs across the 3D scene and pages to break the seal."
+    }
+  }
+]

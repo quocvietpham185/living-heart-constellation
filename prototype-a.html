@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05030a" />
+    <title>Living Heart Particle Lab — Pure Three.js Benchmark</title>
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <header class="hud-top">
+      <div class="badge">THREE.JS PARTICLE SYMPHONY BENCHMARK</div>
+      <h1>3D Beating Heart &amp; GPU Particle Morph Lab</h1>
+      <p id="status-line">Initializing WebGL2...</p>
+    </header>
+
+    <aside class="telemetry" aria-label="Performance Telemetry">
+      <div><span>FPS</span><strong id="stat-fps">--</strong></div>
+      <div><span>Particles</span><strong id="stat-particles">--</strong></div>
+      <div><span>DPR</span><strong id="stat-dpr">--</strong></div>
+      <div><span>Tier</span><strong id="stat-tier">--</strong></div>
+    </aside>
+
+    <nav class="hud-controls" aria-label="3D Shape Controls">
+      <button type="button" data-shape="heart" class="active">Beating Heart</button>
+      <button type="button" data-shape="tree">Christmas Tree</button>
+      <button type="button" data-shape="cake">Birthday Cake</button>
+      <button type="button" data-shape="anniversary">Twin Orbit</button>
+      <button type="button" id="btn-bloom" class="ghost">Bloom: On</button>
+      <a class="cta-link" href="./">Full Experience →</a>
+    </nav>
+
+    <script type="module" src="/src/prototype-a/main.ts"></script>
+  </body>
+</html>
