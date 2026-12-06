@@ -1,11 +1,17 @@
 import React from 'react';
 import { useLocation } from 'wouter';
 import {
+  Box,
   Cake,
+  Disc3,
+  Feather,
+  Flower,
   Flower2,
+  Gem,
   Globe,
   Heart,
   Infinity as InfinityIcon,
+  Layers,
   Moon,
   RotateCcw,
   Sparkles,
@@ -14,12 +20,14 @@ import {
   Volume2,
   VolumeX,
   Wand2,
+  Zap,
 } from 'lucide-react';
 import { useExperience } from '../state/experienceStore';
 import { useI18n } from '../shared/i18n/I18nContext';
 import {
   calculateDaysTogether,
   type SeasonalThemeId,
+  type VisualStyleId,
 } from '../shared/theme/themeResolver';
 
 const THEME_BUTTONS: Array<{
@@ -31,6 +39,20 @@ const THEME_BUTTONS: Array<{
   { id: 'tet', Icon: Flower2 },
   { id: 'birthday', Icon: Cake },
   { id: 'anniversary', Icon: InfinityIcon },
+  { id: 'rose', Icon: Flower },
+  { id: 'sakura', Icon: Feather },
+  { id: 'musicbox', Icon: Disc3 },
+];
+
+const STYLE_BUTTONS: Array<{
+  id: VisualStyleId;
+  Icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: 'particles', Icon: Sparkles },
+  { id: 'hologram', Icon: Zap },
+  { id: 'sculpture', Icon: Box },
+  { id: 'crystal', Icon: Gem },
+  { id: 'origami', Icon: Layers },
 ];
 
 export const SeasonalBanner: React.FC = () => {
@@ -44,6 +66,8 @@ export const SeasonalBanner: React.FC = () => {
     activeTheme,
     activeThemeVisual,
     setActiveTheme,
+    visualStyle,
+    setVisualStyle,
     soundMuted,
     toggleSoundMute,
     foundEggIds,
@@ -195,37 +219,71 @@ export const SeasonalBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Seasonal Morph Switcher */}
+      {/* Quick Seasonal Model & Visual Style Switchers */}
       {!isOnStudio && (
-        <div
-          className={`pointer-events-auto mx-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full border p-1 backdrop-blur-xl ${
-            isLight
-              ? 'border-rose-200/90 bg-white/80 shadow-sm'
-              : 'border-white/12 bg-[#0a0616]/60'
-          }`}
-        >
-          {THEME_BUTTONS.map(({ id, Icon }) => {
-            const active = activeTheme === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveTheme(id)}
-                className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
-                  active
-                    ? isLight
-                      ? 'bg-rose-600 text-white shadow-sm'
-                      : 'bg-white/18 text-white shadow-[0_0_16px_rgba(255,255,255,0.18)]'
-                    : isLight
-                      ? 'text-rose-900/70 hover:bg-rose-100/70 hover:text-rose-950'
-                      : 'text-rose-100/65 hover:bg-white/8 hover:text-rose-50'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{t.nav.themes[id]}</span>
-              </button>
-            );
-          })}
+        <div className="mx-auto flex max-w-full flex-col items-center gap-1.5">
+          <div
+            className={`pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full border p-1 backdrop-blur-xl ${
+              isLight
+                ? 'border-rose-200/90 bg-white/80 shadow-sm'
+                : 'border-white/12 bg-[#0a0616]/60'
+            }`}
+          >
+            {THEME_BUTTONS.map(({ id, Icon }) => {
+              const active = activeTheme === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTheme(id)}
+                  className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium transition-all sm:px-3 ${
+                    active
+                      ? isLight
+                        ? 'bg-rose-600 text-white shadow-sm'
+                        : 'bg-white/18 text-white shadow-[0_0_16px_rgba(255,255,255,0.18)]'
+                      : isLight
+                        ? 'text-rose-900/70 hover:bg-rose-100/70 hover:text-rose-950'
+                        : 'text-rose-100/65 hover:bg-white/8 hover:text-rose-50'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{t.nav.themes[id]}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={`pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto rounded-full border px-1.5 py-0.5 backdrop-blur-xl ${
+              isLight
+                ? 'border-amber-200/90 bg-white/75 shadow-sm'
+                : 'border-white/10 bg-[#0a0616]/50'
+            }`}
+            title={t.nav.styleTooltip}
+          >
+            {STYLE_BUTTONS.map(({ id, Icon }) => {
+              const active = visualStyle === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setVisualStyle(id)}
+                  className={`flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+                    active
+                      ? isLight
+                        ? 'bg-amber-500 text-white shadow-sm'
+                        : 'bg-amber-400/22 text-amber-100 ring-1 ring-amber-300/40'
+                      : isLight
+                        ? 'text-rose-900/65 hover:bg-amber-50 hover:text-rose-950'
+                        : 'text-rose-100/55 hover:bg-white/8 hover:text-rose-100'
+                  }`}
+                >
+                  <Icon className="h-3 w-3" />
+                  <span>{t.nav.styles[id]}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
     </header>

@@ -7,6 +7,10 @@ import { sampleChristmasTreeParticles } from '../shared/geometry/treeSampler';
 import {
   sampleAnniversaryParticles,
   sampleBirthdayParticles,
+  sampleMusicBoxParticles,
+  sampleRoseParticles,
+  sampleSakuraParticles,
+  sampleTetParticles,
 } from '../shared/geometry/seasonalSamplers';
 import type { ParticleCloudData } from '../shared/geometry/mathUtils';
 import type { SeasonalThemeId } from '../shared/theme/themeResolver';
@@ -58,7 +62,8 @@ export class ParticleMorphSystem {
   constructor(
     profile: QualityProfile,
     initialTheme: SeasonalThemeId,
-    initialVisual: ThemeVisualConfig
+    initialVisual: ThemeVisualConfig,
+    initialVisible = true
   ) {
     this.activeTheme = initialTheme;
     this.activeVisual = initialVisual;
@@ -68,9 +73,12 @@ export class ParticleMorphSystem {
     this.shapes = {
       default: heartCloud,
       christmas: sampleChristmasTreeParticles({ count }),
-      tet: heartCloud, // Tết uses the sculptural TetDiorama instead of neon dots
+      tet: sampleTetParticles(count),
       birthday: sampleBirthdayParticles(count),
       anniversary: sampleAnniversaryParticles(count),
+      rose: sampleRoseParticles(count),
+      sakura: sampleSakuraParticles(count),
+      musicbox: sampleMusicBoxParticles(count),
     };
 
     const startCloud = this.shapes[initialTheme];
@@ -108,7 +116,7 @@ export class ParticleMorphSystem {
       uColorShell: { value: new THREE.Color(initialVisual.colors.shell) },
       uColorAccent: { value: new THREE.Color(initialVisual.colors.accent) },
       uFakeBloomBoost: { value: profile.fakeBloomBoost },
-      uGlobalOpacity: { value: initialTheme === 'tet' ? 0 : 1 },
+      uGlobalOpacity: { value: initialVisible ? 1 : 0 },
     };
 
     this.material = new THREE.ShaderMaterial({
@@ -121,6 +129,7 @@ export class ParticleMorphSystem {
     });
 
     this.object = new THREE.Points(this.geometry, this.material);
+    this.object.visible = initialVisible;
     this.object.frustumCulled = false;
   }
 
@@ -138,6 +147,9 @@ export class ParticleMorphSystem {
       tet: { core: '#b91c1c', shell: '#d97706', accent: '#ca8a04' },
       birthday: { core: '#be185d', shell: '#ea580c', accent: '#b45309' },
       anniversary: { core: '#be123c', shell: '#7e22ce', accent: '#b45309' },
+      rose: { core: '#9f1239', shell: '#e11d48', accent: '#b45309' },
+      sakura: { core: '#be185d', shell: '#db2777', accent: '#d97706' },
+      musicbox: { core: '#0f766e', shell: '#b45309', accent: '#9333ea' },
     };
     return lightPalettes[theme];
   }

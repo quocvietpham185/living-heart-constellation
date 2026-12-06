@@ -37,7 +37,7 @@ export const MiniMusicPlayer: React.FC = () => {
   return (
     <aside
       aria-label={t.music.defaultTitle}
-      className="fixed bottom-[74px] left-3 z-30 sm:bottom-5 sm:left-5"
+      className="fixed bottom-[78px] left-3 z-30 xl:bottom-5 xl:left-5"
     >
       {!expanded ? (
         <button

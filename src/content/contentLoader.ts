@@ -4,6 +4,7 @@ import rawLetters from './letters.json';
 import rawEasterEggs from './easterEggs.json';
 import rawTetWishes from './tetWishes.json';
 import { VI_DEMO_PRESET } from './presets/viPreset';
+import { ALL_THEME_IDS } from '../shared/theme/themeResolver';
 import type { LocaleCode } from '../shared/i18n/types';
 import type {
   EasterEggItem,
@@ -168,8 +169,27 @@ export function finalizeContentBundle(bundle: LoadedContentBundle): LoadedConten
     (item) => typeof item.id === 'string' && item.id.length > 0
   );
 
+  // Backfill newly added theme presets and defaultStyle cleanly when loading legacy drafts/URLs
+  const fallbackConfig = structuredClone(rawThemes) as unknown as ThemesConfigFile;
+  const config: ThemesConfigFile = {
+    profile: {
+      ...fallbackConfig.profile,
+      ...bundle.config.profile,
+      defaultStyle: bundle.config.profile.defaultStyle ?? 'particles',
+    },
+    themes: {
+      ...fallbackConfig.themes,
+      ...bundle.config.themes,
+    },
+  };
+  for (const tid of ALL_THEME_IDS) {
+    if (!config.themes[tid]) {
+      config.themes[tid] = fallbackConfig.themes[tid];
+    }
+  }
+
   return {
-    config: bundle.config,
+    config,
     memories,
     christmasMemories: memories.filter((m) => m.hangOnChristmasTree),
     tetEnvelopes,

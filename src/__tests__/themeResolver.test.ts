@@ -4,7 +4,9 @@ import {
   DEFAULT_THEME_SCHEDULE,
   isDateInWindow,
   parseThemeOverride,
+  parseVisualStyle,
   resolveActiveTheme,
+  resolveActiveVisualStyle,
 } from '../shared/theme/themeResolver';
 
 describe('Seasonal Theme Resolver', () => {
@@ -71,5 +73,29 @@ describe('Seasonal Theme Resolver', () => {
     expect(calculateDaysTogether('2024-02-14', new Date('2024-02-24T08:00:00Z'))).toBe(10);
     expect(calculateDaysTogether('2030-01-01', new Date('2026-12-04T08:00:00Z'))).toBe(0);
     expect(calculateDaysTogether('bad-date', new Date('2026-12-04T08:00:00Z'))).toBe(0);
+  });
+
+  it('resolves newly added 3D templates and visual style presets cleanly', () => {
+    expect(parseThemeOverride('rose')).toBe('rose');
+    expect(parseThemeOverride('valentine')).toBe('rose');
+    expect(parseThemeOverride('sakura')).toBe('sakura');
+    expect(parseThemeOverride('crane')).toBe('sakura');
+    expect(parseThemeOverride('carousel')).toBe('musicbox');
+
+    expect(parseVisualStyle('origami')).toBe('origami');
+    expect(parseVisualStyle('glass')).toBe('crystal');
+    expect(parseVisualStyle('neon')).toBe('particles');
+    expect(parseVisualStyle('cyber')).toBe('hologram');
+    expect(parseVisualStyle('ceramic')).toBe('sculpture');
+    expect(parseVisualStyle('bogus')).toBeNull();
+
+    expect(
+      resolveActiveVisualStyle({
+        queryParam: 'origami',
+        storedStyle: 'particles',
+        defaultStyle: 'sculpture',
+      })
+    ).toBe('origami');
+    expect(resolveActiveVisualStyle({})).toBe('particles');
   });
 });

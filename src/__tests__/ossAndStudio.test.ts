@@ -31,6 +31,7 @@ describe('OSS Readiness, Studio Share Codec & i18n', () => {
   it('round-trips Studio gift configuration cleanly through compressed lz-string URL hash and strips embedded base64 photos', () => {
     const bundle = loadDefaultContentBundle('en');
     bundle.config.profile.coupleTitle = 'Alice & Bob Universe';
+    bundle.config.profile.defaultStyle = 'origami';
     bundle.config.profile.tetCoupletLeft = ['A', 'B', 'C', 'D', 'E'];
     bundle.memories[0].imageUrl = 'data:image/webp;base64,AAAA';
     bundle.memories[1].imageUrl = 'https://cdn.example.com/photo.webp';
@@ -48,7 +49,9 @@ describe('OSS Readiness, Studio Share Codec & i18n', () => {
     expect(decoded).not.toBeNull();
     expect(decoded!.lang).toBe('vi');
     expect(decoded!.colorMode).toBe('light');
+    expect(decoded!.defaultStyle).toBe('origami');
     expect(decoded!.bundle.config.profile.coupleTitle).toBe('Alice & Bob Universe');
+    expect(decoded!.bundle.config.profile.defaultStyle).toBe('origami');
     expect(decoded!.bundle.config.profile.tetCoupletLeft).toEqual(['A', 'B', 'C', 'D', 'E']);
     // Base64 photo was safely stripped while HTTPS external photo URL survived intact
     expect(decoded!.bundle.memories[0].imageUrl).toBeNull();

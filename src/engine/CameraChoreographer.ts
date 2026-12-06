@@ -25,18 +25,18 @@ export class CameraChoreographer {
     if (page === 'home') {
       if (theme === 'tet') {
         return {
-          position: [0, 0.4, 7.8 + mobilePullback * 1.15],
-          target: [0, -0.1, 0],
+          position: [0, 0.52, 8.15 + mobilePullback * 1.15],
+          target: [0, -0.08, 0],
         };
       }
       if (theme === 'christmas') {
         return {
-          position: [0, 0.55, 8.2 + mobilePullback],
-          target: [0, 0.15, 0],
+          position: [0, 0.92, 9.25 + mobilePullback],
+          target: [0, 0.04, 0],
         };
       }
       return {
-        position: [0, 0.4, 7.3 + mobilePullback],
+        position: [0, 1.05, 8.95 + mobilePullback],
         target: [0, 0.05, 0],
       };
     }

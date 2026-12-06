@@ -492,9 +492,29 @@ export class SoundEngine {
         { root: 110.0, arp: [220.0, 261.63, 329.63, 440.0] },
         { root: 98.0, arp: [196.0, 246.94, 329.63, 392.0] },
       ],
+      rose: [
+        { root: 130.81, arp: [261.63, 329.63, 392.0, 493.88] }, // Cmaj7
+        { root: 110.0, arp: [220.0, 261.63, 329.63, 440.0] }, // Am7
+        { root: 116.54, arp: [233.08, 293.66, 349.23, 466.16] }, // Bbmaj7
+        { root: 98.0, arp: [196.0, 246.94, 293.66, 392.0] }, // G
+      ],
+      sakura: [
+        // Calm Yo-scale pentatonic (D - E - G - A - B)
+        { root: 146.83, arp: [293.66, 329.63, 392.0, 440.0] },
+        { root: 164.81, arp: [329.63, 392.0, 440.0, 493.88] },
+        { root: 196.0, arp: [392.0, 440.0, 587.33, 493.88] },
+        { root: 146.83, arp: [440.0, 392.0, 329.63, 293.66] },
+      ],
+      musicbox: [
+        // Sparkling celesta waltz progression
+        { root: 174.61, arp: [523.25, 659.25, 783.99, 659.25] },
+        { root: 130.81, arp: [523.25, 659.25, 783.99, 1046.5] },
+        { root: 146.83, arp: [440.0, 587.33, 698.46, 587.33] },
+        { root: 196.0, arp: [493.88, 587.33, 783.99, 587.33] },
+      ],
     };
 
-    const chords = progressions[theme];
+    const chords = progressions[theme] ?? progressions.default;
     const tempoMs = variant % 2 === 1 ? 560 : 680;
     const octaveShift = variant % 2 === 1 ? 1.5 : 1.0;
 

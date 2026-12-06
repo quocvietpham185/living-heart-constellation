@@ -1,4 +1,8 @@
-import type { SeasonalThemeId, SeasonalThemeSchedule } from '../shared/theme/themeResolver';
+import type {
+  SeasonalThemeId,
+  SeasonalThemeSchedule,
+  VisualStyleId,
+} from '../shared/theme/themeResolver';
 import type { LocaleCode } from '../shared/i18n/types';
 
 export type ArtworkTheme =
@@ -129,6 +133,7 @@ export interface SiteProfileConfig {
   timeZone: string;
   defaultLanguage: LocaleCode;
   defaultTheme: SeasonalThemeId | 'auto';
+  defaultStyle?: VisualStyleId;
   entryGreeting: string;
   entrySubtext: string;
   entryWhisper: string;

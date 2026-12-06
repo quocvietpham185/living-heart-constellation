@@ -24,8 +24,11 @@ import type {
   ThemeVisualConfig,
 } from '../content/types';
 import {
+  ALL_THEME_IDS,
   resolveActiveTheme,
+  resolveActiveVisualStyle,
   type SeasonalThemeId,
+  type VisualStyleId,
 } from '../shared/theme/themeResolver';
 import {
   SoundEngine,
@@ -43,6 +46,7 @@ export type ContentSourceKind = 'default' | 'studio-draft' | 'shared-url' | 'run
 const STORAGE_EGGS_KEY = 'lhc_found_easter_eggs_v1';
 const STORAGE_KEYWORDS_KEY = 'lhc_unlocked_keywords_v1';
 const STORAGE_COLOR_MODE_KEY = 'lhc_color_mode_v1';
+const STORAGE_VISUAL_STYLE_KEY = 'lhc_visual_style_v2';
 const STORAGE_TET_ENVELOPES_KEY = 'lhc_opened_tet_envelopes_v1';
 const STORAGE_STUDIO_DRAFT_KEY = 'lhc_studio_draft_v1';
 
@@ -78,6 +82,15 @@ function readStoredColorMode(): ColorMode {
   }
 }
 
+function readStoredVisualStyle(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem(STORAGE_VISUAL_STYLE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 function readStoredStudioDraft(): LoadedContentBundle | null {
   if (typeof window === 'undefined') return null;
   try {
@@ -106,6 +119,8 @@ interface ExperienceContextValue {
   themeSource: 'override' | 'auto-date' | 'default';
   activeThemeVisual: ThemeVisualConfig;
   setActiveTheme: (theme: SeasonalThemeId) => void;
+  visualStyle: VisualStyleId;
+  setVisualStyle: (style: VisualStyleId) => void;
   audioState: AudioPlayerState;
   soundMuted: boolean;
   toggleSoundMute: () => void;
@@ -155,6 +170,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         source: 'shared-url' as ContentSourceKind,
         forcedColorMode: shared.colorMode,
         forcedTheme: shared.defaultTheme,
+        forcedStyle: shared.defaultStyle,
       };
     }
 
@@ -165,6 +181,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         source: 'studio-draft' as ContentSourceKind,
         forcedColorMode: null as ColorMode | null,
         forcedTheme: draft.config.profile.defaultTheme ?? ('auto' as const),
+        forcedStyle: draft.config.profile.defaultStyle,
       };
     }
 
@@ -173,6 +190,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       source: 'default' as ContentSourceKind,
       forcedColorMode: null as ColorMode | null,
       forcedTheme: 'auto' as const,
+      forcedStyle: undefined as VisualStyleId | undefined,
     };
     // Run only once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -183,22 +201,16 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const syncAudioConfig = useCallback((bundle: LoadedContentBundle) => {
     const { themes } = bundle.config;
-    soundRef.current?.configureThemeAudio(
-      {
-        default: themes.default.playlist,
-        christmas: themes.christmas.playlist,
-        tet: themes.tet.playlist,
-        birthday: themes.birthday.playlist,
-        anniversary: themes.anniversary.playlist,
-      },
-      {
-        default: themes.default.ambientKind,
-        christmas: themes.christmas.ambientKind,
-        tet: themes.tet.ambientKind,
-        birthday: themes.birthday.ambientKind,
-        anniversary: themes.anniversary.ambientKind,
+    const playlists: Partial<Record<SeasonalThemeId, LoadedContentBundle['config']['themes']['default']['playlist']>> = {};
+    const ambientKinds: Partial<Record<SeasonalThemeId, LoadedContentBundle['config']['themes']['default']['ambientKind']>> = {};
+    for (const tid of ALL_THEME_IDS) {
+      const cfg = themes[tid];
+      if (cfg) {
+        playlists[tid] = cfg.playlist;
+        ambientKinds[tid] = cfg.ambientKind;
       }
-    );
+    }
+    soundRef.current?.configureThemeAudio(playlists, ambientKinds);
   }, []);
 
   if (!soundRef.current) {
@@ -226,6 +238,24 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   );
   const [activeTheme, setActiveThemeState] = useState<SeasonalThemeId>(
     initialResolution.theme
+  );
+  const initialStyleBase = useMemo(() => {
+    const params =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
+    return resolveActiveVisualStyle({
+      queryParam: params.get('style'),
+      storedStyle: initialBootstrap.forcedStyle ? null : readStoredVisualStyle(),
+      defaultStyle: initialBootstrap.forcedStyle ?? initialBootstrap.bundle.config.profile.defaultStyle,
+    });
+  }, [initialBootstrap]);
+
+  const manualStyleRef = useRef<VisualStyleId | null>(null);
+  const [visualStyle, setVisualStyleState] = useState<VisualStyleId>(() =>
+    initialResolution.theme === 'tet' && initialStyleBase === 'particles'
+      ? 'sculpture'
+      : initialStyleBase
   );
   const [themeSource, setThemeSource] = useState<'override' | 'auto-date' | 'default'>(
     initialResolution.source
@@ -314,13 +344,17 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = colorMode;
+      document.documentElement.dataset.visualStyle = visualStyle;
     }
     try {
       window.localStorage.setItem(STORAGE_COLOR_MODE_KEY, colorMode);
+      if (manualStyleRef.current) {
+        window.localStorage.setItem(STORAGE_VISUAL_STYLE_KEY, manualStyleRef.current);
+      }
     } catch {
       // Ignore storage errors
     }
-  }, [colorMode]);
+  }, [colorMode, visualStyle]);
 
   useEffect(() => {
     const sound = soundRef.current;
@@ -357,6 +391,7 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       if (typeof window !== 'undefined') {
         try {
           window.localStorage.removeItem(STORAGE_STUDIO_DRAFT_KEY);
+          window.localStorage.removeItem(STORAGE_VISUAL_STYLE_KEY);
           if (window.location.hash.startsWith('#gift=')) {
             window.history.replaceState(null, '', window.location.pathname + window.location.search);
           }
@@ -364,12 +399,14 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           // Ignore storage error
         }
       }
+      manualStyleRef.current = null;
       const next = loadDefaultContentBundle(presetLocale ?? locale);
       setContent(next);
       setContentSource('default');
       syncAudioConfig(next);
+      setVisualStyleState(activeTheme === 'tet' ? 'sculpture' : 'particles');
     },
-    [locale, syncAudioConfig]
+    [activeTheme, locale, syncAudioConfig]
   );
 
   const registerEngine = useCallback(
@@ -413,11 +450,25 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     engineRef.current?.triggerCelebrationBurst();
   }, [activeTheme]);
 
-  const setActiveTheme = useCallback((nextTheme: SeasonalThemeId) => {
-    setActiveThemeState(nextTheme);
-    setThemeSource('override');
-    soundRef.current?.switchTheme(nextTheme);
-    soundRef.current?.playSfx('sparkle');
+  const setActiveTheme = useCallback(
+    (nextTheme: SeasonalThemeId) => {
+      setActiveThemeState(nextTheme);
+      setThemeSource('override');
+      if (manualStyleRef.current === null) {
+        setVisualStyleState(
+          nextTheme === 'tet' && initialStyleBase === 'particles' ? 'sculpture' : initialStyleBase
+        );
+      }
+      soundRef.current?.switchTheme(nextTheme);
+      soundRef.current?.playSfx('sparkle');
+    },
+    [initialStyleBase]
+  );
+
+  const setVisualStyle = useCallback((nextStyle: VisualStyleId) => {
+    manualStyleRef.current = nextStyle;
+    setVisualStyleState(nextStyle);
+    soundRef.current?.playSfx('chime');
   }, []);
 
   const toggleSoundMute = useCallback(() => {
@@ -588,6 +639,8 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       themeSource,
       activeThemeVisual,
       setActiveTheme,
+      visualStyle,
+      setVisualStyle,
       audioState,
       soundMuted: audioState.muted,
       toggleSoundMute,
@@ -634,6 +687,8 @@ export const ExperienceProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       themeSource,
       activeThemeVisual,
       setActiveTheme,
+      visualStyle,
+      setVisualStyle,
       audioState,
       toggleSoundMute,
       toggleMusicPlayPause,

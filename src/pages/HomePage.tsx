@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation } from 'wouter';
-import { Flower2, Gift, Sparkles, Trees } from 'lucide-react';
+import { Disc3, Feather, Flower, Flower2, Gift, Sparkles, Trees } from 'lucide-react';
 import { useExperience } from '../state/experienceStore';
 import { useI18n } from '../shared/i18n/I18nContext';
 import { FloatingWhispers } from '../components/FloatingWhispers';
@@ -32,7 +32,7 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <FloatingWhispers />
-      <main className="pointer-events-none fixed inset-0 z-10 flex flex-col items-center justify-end gap-2 px-4 pb-[136px] sm:pb-[96px]">
+      <main className="pointer-events-none fixed inset-0 z-10 flex flex-col items-center justify-end gap-2 px-4 pb-[144px] sm:pb-[102px]">
         {activeTheme === 'tet' && (
           <button
             type="button"
@@ -63,6 +63,12 @@ export const HomePage: React.FC = () => {
               <Flower2 className="h-3.5 w-3.5 shrink-0 text-amber-500" />
             ) : activeTheme === 'christmas' ? (
               <Trees className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+            ) : activeTheme === 'rose' ? (
+              <Flower className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+            ) : activeTheme === 'sakura' ? (
+              <Feather className="h-3.5 w-3.5 shrink-0 text-pink-400" />
+            ) : activeTheme === 'musicbox' ? (
+              <Disc3 className="h-3.5 w-3.5 shrink-0 text-amber-400" />
             ) : (
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
             )}

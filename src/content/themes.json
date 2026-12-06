@@ -6,6 +6,7 @@
     "timeZone": "auto",
     "defaultLanguage": "en",
     "defaultTheme": "auto",
+    "defaultStyle": "particles",
     "entryGreeting": "A tiny heartbeat is waiting for you to open",
     "entrySubtext": "Tap the glowing heart to unlock the soundtrack and step inside our constellation of memories.",
     "entryWhisper": "Hello you — every glowing particle here holds a moment I never want to forget.",
@@ -163,6 +164,90 @@
         "uiAccent": "#c084fc"
       },
       "heartbeatStrength": 0.72,
+      "audioTrackUrl": null
+    },
+    "rose": {
+      "id": "rose",
+      "name": "Botanical Rose Guilloché",
+      "shortLabel": "Rose Dome",
+      "badge": "Glass Cloche",
+      "tagline": "22 hand-curved botanical petals with crystal dewdrops beneath an architectural golden filigree dome.",
+      "whispers": [
+        "“Beneath this glass guilloché dome blooms a timeless porcelain rose.”",
+        "“Switch between Sculpture, Origami Paper, and Dichroic Crystal in the top bar.”",
+        "“Rotate around the walnut plinth to watch the studio light trace each curved petal.”"
+      ],
+      "ambientKind": "springBreeze",
+      "ambientLabel": "Warm Conservatory Breeze",
+      "playlist": [
+        { "id": "rose-1", "title": "Velvet Under Glass", "artist": "Romantic Waltz · Synth", "url": null },
+        { "id": "rose-2", "title": "Briar & Amber", "artist": "Chamber Strings · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#be123c",
+        "shell": "#f43f5e",
+        "accent": "#fcd34d",
+        "bgTop": "#240a16",
+        "bgBottom": "#090307",
+        "uiAccent": "#f43f5e"
+      },
+      "heartbeatStrength": 0.22,
+      "audioTrackUrl": null
+    },
+    "sakura": {
+      "id": "sakura",
+      "name": "Sakura Moon-Gate & Cranes",
+      "shortLabel": "Sakura",
+      "badge": "Zen Sanctuary",
+      "tagline": "A brushed-gold Moon-Gate arching over calm waters, cherry blossoms & gliding silk cranes.",
+      "whispers": [
+        "“Even on noisy days, our quiet sakura moon-gate stays serene and luminous.”",
+        "“Try Origami or Dichroic Crystal style to see the cranes catch studio reflections.”",
+        "“Each folded silk crane carries a quiet wish across the reflecting basin.”"
+      ],
+      "ambientKind": "rain",
+      "ambientLabel": "Brook Ripples & Breeze",
+      "playlist": [
+        { "id": "sak-1", "title": "Paper Cranes Over Water", "artist": "Koto Nocturne · Synth", "url": null },
+        { "id": "sak-2", "title": "April Petal Drift", "artist": "Calm Garden · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#ec4899",
+        "shell": "#fbcfe8",
+        "accent": "#fef3c7",
+        "bgTop": "#221024",
+        "bgBottom": "#0a040d",
+        "uiAccent": "#f472b6"
+      },
+      "heartbeatStrength": 0.12,
+      "audioTrackUrl": null
+    },
+    "musicbox": {
+      "id": "musicbox",
+      "name": "Mechanical Music-Box Orrery",
+      "shortLabel": "Music Box",
+      "badge": "Swiss Horology",
+      "tagline": "An acoustic walnut-and-brass music box with exposed meshing gears, pinned cylinder & celestial orbit.",
+      "whispers": [
+        "“Wind the brass crank and watch the interlocking horology gears turn in harmony.”",
+        "“Look down inside the plinth to spot the rotating pinned cylinder and acoustic comb.”",
+        "“Orbit freely to see the armillary rings catch reflections like fine watchmaking.”"
+      ],
+      "ambientKind": "celebration",
+      "ambientLabel": "Antique Clockwork Chimes",
+      "playlist": [
+        { "id": "mbox-1", "title": "Midnight Carousel", "artist": "Brass Clockwork · Synth", "url": null },
+        { "id": "mbox-2", "title": "Golden Key Waltz", "artist": "Music Box Celesta · Synth", "url": null }
+      ],
+      "colors": {
+        "core": "#0f766e",
+        "shell": "#d97706",
+        "accent": "#fde68a",
+        "bgTop": "#0d1f26",
+        "bgBottom": "#05090e",
+        "uiAccent": "#f59e0b"
+      },
+      "heartbeatStrength": 0.18,
       "audioTrackUrl": null
     }
   }

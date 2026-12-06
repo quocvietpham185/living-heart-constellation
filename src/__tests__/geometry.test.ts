@@ -5,10 +5,21 @@ import {
   evaluateTreeRadiusAtHeight,
   sampleChristmasTreeParticles,
 } from '../shared/geometry/treeSampler';
+import * as THREE from 'three';
 import {
   sampleAnniversaryParticles,
   sampleBirthdayParticles,
+  sampleMusicBoxParticles,
+  sampleRoseParticles,
+  sampleSakuraParticles,
+  sampleTetParticles,
 } from '../shared/geometry/seasonalSamplers';
+import {
+  createCurvedRosePetalGeometry,
+  createPrecisionGearGeometry,
+  createTrue3DHeartGeometry,
+  createTwistedRibbonGeometry,
+} from '../shared/geometry/proceduralShapes';
 import { evaluateHeartbeatPulse } from '../shared/geometry/mathUtils';
 
 function assertFiniteBounded(positions: Float32Array, maxAbs: number): void {
@@ -42,14 +53,15 @@ describe('3D Particle Geometry Samplers', () => {
     const tree = sampleChristmasTreeParticles({ count: 500 });
     const cake = sampleBirthdayParticles(500);
     const anni = sampleAnniversaryParticles(500);
+    const rose = sampleRoseParticles(500);
+    const sakura = sampleSakuraParticles(500);
+    const musicbox = sampleMusicBoxParticles(500);
+    const tet = sampleTetParticles(500);
 
-    expect(tree.positions.length).toBe(1500);
-    expect(cake.positions.length).toBe(1500);
-    expect(anni.positions.length).toBe(1500);
-
-    assertFiniteBounded(tree.positions, 6.5);
-    assertFiniteBounded(cake.positions, 6.5);
-    assertFiniteBounded(anni.positions, 6.5);
+    for (const cloud of [tree, cake, anni, rose, sakura, musicbox, tet]) {
+      expect(cloud.positions.length).toBe(1500);
+      assertFiniteBounded(cloud.positions, 6.5);
+    }
   });
 
   it('places Christmas Polaroid anchors cleanly outside the tree cone without overlap', () => {
@@ -89,5 +101,32 @@ describe('3D Particle Geometry Samplers', () => {
     expect(dubPeak).toBeGreaterThan(0.45);
     expect(lubPeak).toBeGreaterThan(dubPeak);
     expect(resting).toBeLessThan(0.05);
+  });
+
+  it('builds watertight true-3D lofted heart, twisted Mobius ribbon, curved rose petal, and gear geometries', () => {
+    const heartGeo = createTrue3DHeartGeometry(1.2, 24, 12, 0.55);
+    const petalGeo = createCurvedRosePetalGeometry(0.5, 0.68, 0.2, 0.14, 8, 8);
+    const gearGeo = createPrecisionGearGeometry(0.6, 12, 0.04, 4);
+    const ribbonCurve = new THREE.CatmullRomCurve3(
+      [
+        new THREE.Vector3(1, 0, 0),
+        new THREE.Vector3(0, 0.4, 1),
+        new THREE.Vector3(-1, 0, 0),
+        new THREE.Vector3(0, -0.4, -1),
+      ],
+      true
+    );
+    const ribbonGeo = createTwistedRibbonGeometry(ribbonCurve, {
+      tubularSegments: 32,
+      crossSegments: 6,
+      twistTurns: 0.5,
+    });
+
+    for (const geo of [heartGeo, petalGeo, gearGeo, ribbonGeo]) {
+      const posAttr = geo.getAttribute('position') as THREE.BufferAttribute;
+      expect(posAttr.count).toBeGreaterThan(20);
+      assertFiniteBounded(posAttr.array as Float32Array, 4.0);
+      geo.dispose();
+    }
   });
 });

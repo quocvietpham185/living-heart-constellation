@@ -1,4 +1,33 @@
-export type SeasonalThemeId = 'default' | 'christmas' | 'tet' | 'birthday' | 'anniversary';
+export type SeasonalThemeId =
+  | 'default'
+  | 'christmas'
+  | 'tet'
+  | 'birthday'
+  | 'anniversary'
+  | 'rose'
+  | 'sakura'
+  | 'musicbox';
+
+export type VisualStyleId = 'particles' | 'hologram' | 'sculpture' | 'crystal' | 'origami';
+
+export const ALL_THEME_IDS: readonly SeasonalThemeId[] = [
+  'default',
+  'christmas',
+  'tet',
+  'birthday',
+  'anniversary',
+  'rose',
+  'sakura',
+  'musicbox',
+] as const;
+
+export const ALL_VISUAL_STYLES: readonly VisualStyleId[] = [
+  'particles',
+  'hologram',
+  'sculpture',
+  'crystal',
+  'origami',
+] as const;
 
 export interface DateWindowRule {
   /** 1-12 */
@@ -25,13 +54,34 @@ export const DEFAULT_THEME_SCHEDULE: SeasonalThemeSchedule = {
   anniversary: { startMonth: 2, startDay: 12, endMonth: 2, endDay: 16 },
 };
 
-const VALID_THEME_IDS: ReadonlySet<string> = new Set([
-  'default',
-  'christmas',
-  'tet',
-  'birthday',
-  'anniversary',
-]);
+const VALID_THEME_IDS: ReadonlySet<string> = new Set(ALL_THEME_IDS);
+const VALID_VISUAL_STYLES: ReadonlySet<string> = new Set(ALL_VISUAL_STYLES);
+
+export function parseVisualStyle(raw: string | null | undefined): VisualStyleId | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === 'neon' || normalized === 'dots' || normalized === 'stardust') return 'particles';
+  if (normalized === 'cyber' || normalized === 'wireframe' || normalized === 'holo' || normalized === 'neon3d') {
+    return 'hologram';
+  }
+  if (normalized === 'ceramic' || normalized === 'craft' || normalized === '3d') return 'sculpture';
+  if (normalized === 'paper' || normalized === 'lowpoly' || normalized === 'low-poly') return 'origami';
+  if (normalized === 'glass' || normalized === 'gem' || normalized === 'prism') return 'crystal';
+  return VALID_VISUAL_STYLES.has(normalized) ? (normalized as VisualStyleId) : null;
+}
+
+export function resolveActiveVisualStyle(options: {
+  queryParam?: string | null;
+  storedStyle?: string | null;
+  defaultStyle?: VisualStyleId;
+}): VisualStyleId {
+  return (
+    parseVisualStyle(options.queryParam) ??
+    parseVisualStyle(options.storedStyle) ??
+    parseVisualStyle(options.defaultStyle) ??
+    'particles'
+  );
+}
 
 export function parseThemeOverride(raw: string | null | undefined): SeasonalThemeId | null {
   if (!raw) return null;
@@ -41,6 +91,9 @@ export function parseThemeOverride(raw: string | null | undefined): SeasonalThem
   if (normalized === 'bday') return 'birthday';
   if (normalized === 'anni') return 'anniversary';
   if (normalized === 'heart') return 'default';
+  if (normalized === 'flower' || normalized === 'valentine') return 'rose';
+  if (normalized === 'cherry' || normalized === 'crane' || normalized === 'bridge') return 'sakura';
+  if (normalized === 'carousel' || normalized === 'box') return 'musicbox';
   return VALID_THEME_IDS.has(normalized) ? (normalized as SeasonalThemeId) : null;
 }
 

@@ -1,6 +1,11 @@
 import LZString from 'lz-string';
 import type { LocaleCode } from '../shared/i18n/types';
-import type { SeasonalThemeId } from '../shared/theme/themeResolver';
+import {
+  ALL_THEME_IDS,
+  parseVisualStyle,
+  type SeasonalThemeId,
+  type VisualStyleId,
+} from '../shared/theme/themeResolver';
 import type { ColorMode } from '../state/experienceStore';
 import {
   cloneContentBundle,
@@ -31,6 +36,7 @@ export interface ShareableGiftPayload {
   lang: LocaleCode;
   cm: ColorMode;
   th: SeasonalThemeId | 'auto';
+  vs?: VisualStyleId;
   p: {
     ct: string;
     nn: string;
@@ -117,9 +123,8 @@ export function bundleToSharePayload(
     };
   });
 
-  const themeIds: SeasonalThemeId[] = ['default', 'christmas', 'tet', 'birthday', 'anniversary'];
   const tc: ShareableGiftPayload['tc'] = {};
-  for (const tid of themeIds) {
+  for (const tid of ALL_THEME_IDS) {
     const tv = bundle.config.themes[tid];
     if (tv) {
       tc[tid] = {
@@ -139,6 +144,7 @@ export function bundleToSharePayload(
     lang: options.lang,
     cm: options.colorMode,
     th: p.defaultTheme ?? 'auto',
+    vs: p.defaultStyle ?? 'particles',
     p: {
       ct: p.coupleTitle,
       nn: p.partnerNickname,
@@ -207,6 +213,7 @@ export function decodeGiftFromHash(hashString: string): {
   lang: LocaleCode;
   colorMode: ColorMode;
   defaultTheme: SeasonalThemeId | 'auto';
+  defaultStyle: VisualStyleId;
 } | null {
   if (!hashString || !hashString.startsWith(GIFT_HASH_PREFIX)) {
     return null;
@@ -238,6 +245,8 @@ export function decodeGiftFromHash(hashString: string): {
     baseBundle.config.profile.showPoweredBy = raw.p.pb ?? true;
     baseBundle.config.profile.defaultLanguage = lang;
     baseBundle.config.profile.defaultTheme = raw.th ?? 'auto';
+    const resolvedStyle = parseVisualStyle(raw.vs) ?? 'particles';
+    baseBundle.config.profile.defaultStyle = resolvedStyle;
     if (Array.isArray(raw.p.cl) && raw.p.cl.length > 0) {
       baseBundle.config.profile.tetCoupletLeft = raw.p.cl;
     }
@@ -312,6 +321,7 @@ export function decodeGiftFromHash(hashString: string): {
       lang,
       colorMode,
       defaultTheme: raw.th ?? 'auto',
+      defaultStyle: resolvedStyle,
     };
   } catch {
     return null;

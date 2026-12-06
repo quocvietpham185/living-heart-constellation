@@ -4,6 +4,7 @@ import type { EffectComposer } from 'postprocessing';
 import { ParticleMorphSystem } from './ParticleMorphSystem';
 import type { ChristmasOrnaments } from './ChristmasOrnaments';
 import type { TetDiorama } from './TetDiorama';
+import type { SculptedDioramas, SculptedStyleId } from './SculptedDioramas';
 import { InteractiveNodes } from './InteractiveNodes';
 import { CameraChoreographer } from './CameraChoreographer';
 import {
@@ -13,7 +14,7 @@ import {
   type QualityProfile,
 } from '../shared/device/qualityTier';
 import { createSeededRandom } from '../shared/geometry/mathUtils';
-import type { SeasonalThemeId } from '../shared/theme/themeResolver';
+import type { SeasonalThemeId, VisualStyleId } from '../shared/theme/themeResolver';
 import type {
   AppPageId,
   EasterEggItem,
@@ -49,6 +50,7 @@ export interface TetDioramaTextConfig {
 export interface SceneEngineInitOptions {
   container: HTMLElement;
   initialTheme: SeasonalThemeId;
+  initialStyle?: VisualStyleId;
   themes: Record<SeasonalThemeId, ThemeVisualConfig>;
   christmasMemories: MemoryItem[];
   tetEnvelopes: TetEnvelopeItem[];
@@ -78,6 +80,7 @@ export class SceneEngine {
   private bloomEnabled: boolean;
   private colorMode: 'dark' | 'light' = 'dark';
   private activeTheme: SeasonalThemeId;
+  private visualStyle: VisualStyleId = 'sculpture';
   private activePage: AppPageId = 'home';
   private modalOpen = false;
   private contextLost = false;
@@ -94,6 +97,8 @@ export class SceneEngine {
   private christmasLoading: Promise<void> | null = null;
   private tetDiorama: TetDiorama | null = null;
   private tetLoading: Promise<void> | null = null;
+  private sculptedDioramas: SculptedDioramas | null = null;
+  private sculptedLoading: Promise<void> | null = null;
   private readonly interactiveNodes: InteractiveNodes;
   private readonly choreographer: CameraChoreographer;
   private readonly ambientStars: THREE.Points;
@@ -127,6 +132,7 @@ export class SceneEngine {
     this.tetTextConfig = options.tetTextConfig;
     this.callbacks = options.callbacks;
     this.activeTheme = options.initialTheme;
+    this.visualStyle = options.initialStyle ?? 'particles';
     this.profile = resolveQualityProfile(getBrowserDeviceHints());
     this.bloomEnabled = this.profile.enableBloom;
 
@@ -171,18 +177,14 @@ export class SceneEngine {
     this.camera.position.set(...initialPreset.position);
     this.controls.target.set(...initialPreset.target);
 
+    const startParticlesVisible = this.visualStyle === 'particles';
     this.particles = new ParticleMorphSystem(
       this.profile,
       this.activeTheme,
-      this.themes[this.activeTheme]
+      this.themes[this.activeTheme],
+      startParticlesVisible
     );
     this.scene.add(this.particles.object);
-
-    if (this.activeTheme === 'christmas') {
-      void this.ensureChristmasOrnaments();
-    } else if (this.activeTheme === 'tet') {
-      void this.ensureTetDiorama();
-    }
 
     this.interactiveNodes = new InteractiveNodes(
       options.easterEggs,
@@ -192,9 +194,9 @@ export class SceneEngine {
     this.scene.add(this.interactiveNodes.group);
 
     this.ambientStars = this.createBackgroundStarfield(this.profile.isMobile ? 450 : 950);
-    this.ambientStars.visible = this.activeTheme !== 'tet';
     this.scene.add(this.ambientStars);
 
+    this.syncVisualModeVisibility();
     this.bindEvents();
     this.emitTelemetry(60);
     this.startLoop();
@@ -268,10 +270,105 @@ export class SceneEngine {
       diorama.setColorMode(this.colorMode);
       this.tetDiorama = diorama;
       this.scene.add(diorama.group);
-      diorama.setVisible(this.activeTheme === 'tet');
+      diorama.setVisible(this.activeTheme === 'tet' && this.visualStyle !== 'particles');
     })();
 
     return this.tetLoading;
+  }
+
+  private async ensureSculptedDioramas(): Promise<void> {
+    if (this.sculptedDioramas || this.disposed) return;
+    if (this.sculptedLoading) return this.sculptedLoading;
+
+    this.sculptedLoading = (async () => {
+      const { SculptedDioramas } = await import('./SculptedDioramas');
+      if (this.disposed) return;
+      const sculpted = new SculptedDioramas();
+      this.sculptedDioramas = sculpted;
+      this.scene.add(sculpted.group);
+      sculpted.attachEnvironment(this.renderer, this.scene);
+
+      const useSculpted = this.visualStyle !== 'particles' && this.activeTheme !== 'tet';
+      sculpted.setColorMode(this.colorMode);
+      if (useSculpted) {
+        sculpted.setThemeAndStyle(
+          this.activeTheme,
+          this.visualStyle as SculptedStyleId,
+          this.themes[this.activeTheme]
+        );
+        sculpted.setDisperse(this.activePage === 'home' ? 0 : 0.78);
+      }
+      sculpted.setVisible(useSculpted);
+    })();
+
+    return this.sculptedLoading;
+  }
+
+  private syncVisualModeVisibility(): void {
+    const visual = this.themes[this.activeTheme];
+    if (!visual) return;
+
+    const isParticleStyle = this.visualStyle === 'particles';
+    const useTetDiorama = this.activeTheme === 'tet' && !isParticleStyle;
+    const useSculpted = !isParticleStyle && !useTetDiorama;
+    const isHome = this.activePage === 'home';
+
+    this.ambientStars.visible = !useTetDiorama;
+    const starMat = this.ambientStars.material as THREE.PointsMaterial;
+    if (this.colorMode === 'light') {
+      starMat.color.setHex(0xbe185d);
+      starMat.opacity = isParticleStyle ? 0.24 : 0.12;
+      starMat.blending = THREE.NormalBlending;
+    } else {
+      starMat.color.setHex(0xfce7f3);
+      starMat.opacity = isParticleStyle ? 0.45 : this.visualStyle === 'origami' ? 0.18 : 0.26;
+      starMat.blending = THREE.AdditiveBlending;
+    }
+    starMat.needsUpdate = true;
+
+    if (isParticleStyle) {
+      this.particles.setVisibilityOpacity(1);
+      this.particles.morphToTheme(this.activeTheme, visual);
+    } else {
+      this.particles.setVisibilityOpacity(0);
+    }
+
+    if (useTetDiorama) {
+      if (this.tetDiorama) {
+        this.tetDiorama.setVisible(true);
+      } else {
+        void this.ensureTetDiorama();
+      }
+    } else {
+      this.tetDiorama?.setVisible(false);
+    }
+
+    if (useSculpted) {
+      if (this.sculptedDioramas) {
+        this.sculptedDioramas.setThemeAndStyle(
+          this.activeTheme,
+          this.visualStyle as SculptedStyleId,
+          visual
+        );
+        this.sculptedDioramas.setColorMode(this.colorMode);
+        this.sculptedDioramas.setDisperse(isHome ? 0 : 0.78);
+        this.sculptedDioramas.setVisible(true);
+      } else {
+        void this.ensureSculptedDioramas();
+      }
+    } else {
+      this.sculptedDioramas?.setVisible(false);
+    }
+
+    if (this.activeTheme === 'christmas') {
+      if (this.christmasOrnaments) {
+        this.christmasOrnaments.setVisible(isHome);
+      } else {
+        void this.ensureChristmasOrnaments();
+      }
+    } else {
+      this.christmasOrnaments?.setVisible(false);
+    }
   }
 
   private createBackgroundStarfield(count: number): THREE.Points {
@@ -332,66 +429,34 @@ export class SceneEngine {
       this.tetDiorama.dispose();
       this.tetDiorama = null;
       this.tetLoading = null;
-      if (this.activeTheme === 'tet') {
+      if (this.activeTheme === 'tet' && this.visualStyle !== 'particles') {
         void this.ensureTetDiorama();
       }
     }
 
-    const activeVisual = this.themes[this.activeTheme];
-    if (activeVisual && this.activeTheme !== 'tet') {
-      this.particles.morphToTheme(this.activeTheme, activeVisual);
-    }
+    this.syncVisualModeVisibility();
   }
 
   public setColorMode(mode: 'dark' | 'light'): void {
     this.colorMode = mode;
     this.particles.setColorMode(mode);
     this.tetDiorama?.setColorMode(mode);
+    this.sculptedDioramas?.setColorMode(mode);
     this.interactiveNodes.setColorMode(mode);
-    const starMat = this.ambientStars.material as THREE.PointsMaterial;
-    if (mode === 'light') {
-      starMat.color.setHex(0xbe185d);
-      starMat.opacity = 0.24;
-      starMat.blending = THREE.NormalBlending;
-    } else {
-      starMat.color.setHex(0xfce7f3);
-      starMat.opacity = 0.45;
-      starMat.blending = THREE.AdditiveBlending;
-    }
-    starMat.needsUpdate = true;
+    this.syncVisualModeVisibility();
+  }
+
+  public setVisualStyle(style: VisualStyleId): void {
+    if (this.visualStyle === style) return;
+    this.visualStyle = style;
+    this.syncVisualModeVisibility();
   }
 
   public setTheme(theme: SeasonalThemeId): void {
     const visual = this.themes[theme];
     if (!visual) return;
     this.activeTheme = theme;
-
-    const isTet = theme === 'tet';
-    this.ambientStars.visible = !isTet;
-
-    if (isTet) {
-      this.particles.setVisibilityOpacity(0);
-      this.christmasOrnaments?.setVisible(false);
-      if (this.tetDiorama) {
-        this.tetDiorama.setVisible(true);
-      } else {
-        void this.ensureTetDiorama();
-      }
-    } else {
-      this.tetDiorama?.setVisible(false);
-      this.particles.setVisibilityOpacity(1);
-      this.particles.morphToTheme(theme, visual);
-
-      if (theme === 'christmas') {
-        if (this.christmasOrnaments) {
-          this.christmasOrnaments.setVisible(this.activePage === 'home');
-        } else {
-          void this.ensureChristmasOrnaments();
-        }
-      } else {
-        this.christmasOrnaments?.setVisible(false);
-      }
-    }
+    this.syncVisualModeVisibility();
 
     const isPortrait = this.renderer.domElement.clientWidth < this.renderer.domElement.clientHeight;
     if (this.activePage === 'home') {
@@ -407,9 +472,10 @@ export class SceneEngine {
     this.controls.enabled = isHome;
     this.controls.autoRotate = isHome;
     this.particles.setDisperse(isHome ? 0 : 0.78);
+    this.sculptedDioramas?.setDisperse(isHome ? 0 : 0.78);
     this.interactiveNodes.setHomeActive(isHome);
     this.christmasOrnaments?.setVisible(isHome && this.activeTheme === 'christmas');
-    this.tetDiorama?.setVisible(this.activeTheme === 'tet');
+    this.tetDiorama?.setVisible(this.activeTheme === 'tet' && this.visualStyle !== 'particles');
     this.choreographer.flyTo(page, this.activeTheme, isPortrait);
   }
 
@@ -425,10 +491,12 @@ export class SceneEngine {
   public markEasterEggFound(eggId: string): void {
     this.interactiveNodes.markEasterEggFound(eggId);
     this.particles.triggerTapBurst(0.95);
+    this.sculptedDioramas?.triggerCelebrate();
   }
 
   public triggerCelebrationBurst(): void {
     this.particles.triggerTapBurst(1.1);
+    this.sculptedDioramas?.triggerCelebrate();
   }
 
   public toggleBloom(): boolean {
@@ -563,7 +631,7 @@ export class SceneEngine {
     this.updateNdcFromPointer(clientX, clientY);
     this.raycaster.setFromCamera(this.pointerNdc, this.camera);
 
-    if (this.activeTheme === 'tet' && this.tetDiorama) {
+    if (this.activeTheme === 'tet' && this.visualStyle !== 'particles' && this.tetDiorama) {
       const envHits = this.raycaster.intersectObjects(this.tetDiorama.hitProxies, false);
       if (envHits.length > 0) {
         const envelopeId = envHits[0].object.userData.envelopeId as string | undefined;
@@ -626,6 +694,7 @@ export class SceneEngine {
       }
       this.lastHeartTapTime = now;
       this.particles.triggerTapBurst(this.heartTapCount >= 5 ? 1.25 : 0.65);
+      this.sculptedDioramas?.triggerCelebrate();
       this.callbacks.onHeartTap(this.heartTapCount);
 
       if (this.heartTapCount >= 5) {
@@ -690,11 +759,23 @@ export class SceneEngine {
       }
 
       this.elapsedSeconds += dt;
+      let audioBass = 0;
+      let audioMid = 0;
       if (this.callbacks.sampleAudioEnergy) {
         const energy = this.callbacks.sampleAudioEnergy();
-        this.particles.setAudioEnergy(energy.bass, energy.mid);
+        audioBass = energy.bass;
+        audioMid = energy.mid;
+        this.particles.setAudioEnergy(audioBass, audioMid);
       }
       this.particles.update(dt);
+      const activeVisual = this.themes[this.activeTheme];
+      this.sculptedDioramas?.update(
+        this.elapsedSeconds,
+        dt,
+        audioBass,
+        audioMid,
+        activeVisual?.heartbeatStrength ?? 0.3
+      );
       this.christmasOrnaments?.update(dt, this.elapsedSeconds);
       this.tetDiorama?.update(dt, this.elapsedSeconds);
       this.interactiveNodes.update(this.elapsedSeconds, this.camera);
@@ -705,7 +786,8 @@ export class SceneEngine {
         this.bloomEnabled &&
         this.composer &&
         this.colorMode === 'dark' &&
-        this.activeTheme !== 'tet'
+        (this.visualStyle === 'particles' || this.visualStyle === 'hologram') &&
+        !(this.activeTheme === 'tet' && this.visualStyle !== 'particles')
       ) {
         this.composer.render(dt);
       } else {
@@ -743,6 +825,7 @@ export class SceneEngine {
     this.particles.dispose();
     this.christmasOrnaments?.dispose();
     this.tetDiorama?.dispose();
+    this.sculptedDioramas?.dispose();
     this.interactiveNodes.dispose();
     this.ambientStars.geometry.dispose();
     (this.ambientStars.material as THREE.Material).dispose();

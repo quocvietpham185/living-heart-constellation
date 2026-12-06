@@ -1,5 +1,5 @@
 import type { ArtworkTheme, EasterEggTriggerKind } from '../../content/types';
-import type { SeasonalThemeId } from '../theme/themeResolver';
+import type { SeasonalThemeId, VisualStyleId } from '../theme/themeResolver';
 
 export type LocaleCode = 'en' | 'vi';
 
@@ -37,6 +37,8 @@ export interface I18nDictionary {
     gallery: string;
     studio: string;
     themes: Record<SeasonalThemeId, string>;
+    styles: Record<VisualStyleId, string>;
+    styleTooltip: string;
     portals3d: {
       timeline: string;
       letters: string;
@@ -170,6 +172,7 @@ export interface I18nDictionary {
       passcodeHint: string;
       showPoweredBy: string;
       defaultTheme: string;
+      defaultStyle: string;
     };
     themesFields: {
       selectTheme: string;

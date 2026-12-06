@@ -54,7 +54,7 @@ export const FloatingWhispers: React.FC = () => {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 top-[116px] z-20 flex justify-center px-6 sm:top-[122px]"
+      className="pointer-events-none fixed inset-x-0 top-[148px] z-20 flex justify-center px-6 sm:top-[158px]"
     >
       <p
         ref={textRef}

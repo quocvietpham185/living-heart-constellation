@@ -36,7 +36,12 @@ import type {
   LetterItem,
   MemoryItem,
 } from '../content/types';
-import type { SeasonalThemeId } from '../shared/theme/themeResolver';
+import {
+  ALL_THEME_IDS,
+  ALL_VISUAL_STYLES,
+  type SeasonalThemeId,
+  type VisualStyleId,
+} from '../shared/theme/themeResolver';
 
 type StudioTabId = 'profile' | 'themes' | 'memories' | 'letters' | 'share';
 
@@ -53,7 +58,7 @@ const ARTWORK_OPTIONS: ArtworkTheme[] = [
   'blossom',
 ];
 
-const THEME_IDS: SeasonalThemeId[] = ['default', 'christmas', 'tet', 'birthday', 'anniversary'];
+const THEME_IDS = ALL_THEME_IDS;
 
 function triggerBlobDownload(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
@@ -73,6 +78,7 @@ export const StudioPage: React.FC = () => {
     updateStudioContent,
     resetToDefaultContent,
     setActiveTheme,
+    setVisualStyle,
     playSfx,
   } = useExperience();
   const { locale, setLocale, t } = useI18n();
@@ -463,6 +469,27 @@ export const StudioPage: React.FC = () => {
                 {THEME_IDS.map((tid) => (
                   <option key={tid} value={tid}>
                     {t.nav.themes[tid]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold">{t.studio.profileFields.defaultStyle}</label>
+              <select
+                value={content.config.profile.defaultStyle ?? 'particles'}
+                onChange={(e) => {
+                  const val = e.target.value as VisualStyleId;
+                  commitDraft((d) => {
+                    d.config.profile.defaultStyle = val;
+                  });
+                  setVisualStyle(val);
+                }}
+                className={`w-full rounded-xl border px-3 py-2 text-sm outline-none ${inputStyle}`}
+              >
+                {ALL_VISUAL_STYLES.map((sid) => (
+                  <option key={sid} value={sid}>
+                    {t.nav.styles[sid]}
                   </option>
                 ))}
               </select>
